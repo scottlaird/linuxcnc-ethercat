@@ -15,11 +15,14 @@
 //    along with this program; if not, write to the Free Software
 //    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
 //
+
+/// @file
+
 #ifndef _LCEC_CONF_H_
 #define _LCEC_CONF_H_
 
-#include "hal.h"
 #include "ecrt.h"
+#include "hal.h"
 
 #define LCEC_MODULE_NAME "lcec"
 
@@ -56,161 +59,9 @@ typedef enum {
   lcecPdoEntTypeFloatSigned,
   lcecPdoEntTypeFloatUnsigned,
   lcecPdoEntTypeComplex,
-  lcecPdoEntTypeFloatIeee
+  lcecPdoEntTypeFloatIeee,
+  lcecPdoEntTypeFloatDoubleIeee,
 } LCEC_PDOENT_TYPE_T;
-
-typedef enum {
-  lcecSlaveTypeInvalid,
-  lcecSlaveTypeGeneric,
-  lcecSlaveTypeAX5101,
-  lcecSlaveTypeAX5103,
-  lcecSlaveTypeAX5106,
-  lcecSlaveTypeAX5112,
-  lcecSlaveTypeAX5118,
-  lcecSlaveTypeAX5203,
-  lcecSlaveTypeAX5206,
-  lcecSlaveTypeEK1100,
-  lcecSlaveTypeEK1101,
-  lcecSlaveTypeEK1110,
-  lcecSlaveTypeEK1122,
-  lcecSlaveTypeEL1002,
-  lcecSlaveTypeEL1004,
-  lcecSlaveTypeEL1008,
-  lcecSlaveTypeEL1012,
-  lcecSlaveTypeEL1014,
-  lcecSlaveTypeEL1018,
-  lcecSlaveTypeEL1024,
-  lcecSlaveTypeEL1034,
-  lcecSlaveTypeEL1084,
-  lcecSlaveTypeEL1088,
-  lcecSlaveTypeEL1094,
-  lcecSlaveTypeEL1098,
-  lcecSlaveTypeEL1104,
-  lcecSlaveTypeEL1114,
-  lcecSlaveTypeEL1124,
-  lcecSlaveTypeEL1134,
-  lcecSlaveTypeEL1144,
-  lcecSlaveTypeEL1252,
-  lcecSlaveTypeEL1808,
-  lcecSlaveTypeEL1809,
-  lcecSlaveTypeEP1008,
-  lcecSlaveTypeEP1018,
-  lcecSlaveTypeEL1819,
-  lcecSlaveTypeEL2002,
-  lcecSlaveTypeEL2004,
-  lcecSlaveTypeEL2008,
-  lcecSlaveTypeEL2022,
-  lcecSlaveTypeEL2024,
-  lcecSlaveTypeEL2032,
-  lcecSlaveTypeEL2034,
-  lcecSlaveTypeEL2042,
-  lcecSlaveTypeEL2084,
-  lcecSlaveTypeEL2088,
-  lcecSlaveTypeEL2124,
-  lcecSlaveTypeEL2202,
-  lcecSlaveTypeEL2612,
-  lcecSlaveTypeEL2622,
-  lcecSlaveTypeEL2634,
-  lcecSlaveTypeEL2652,
-  lcecSlaveTypeEL2808,
-  lcecSlaveTypeEL2798,
-  lcecSlaveTypeEL2809,
-  lcecSlaveTypeEP2008,
-  lcecSlaveTypeEP2028,
-  lcecSlaveTypeEP2316,
-  lcecSlaveTypeEP2338,
-  lcecSlaveTypeEP2349,
-  lcecSlaveTypeEL3004,
-  lcecSlaveTypeEL3044,
-  lcecSlaveTypeEL3054,
-  lcecSlaveTypeEL3064,
-  lcecSlaveTypeEP2809,
-  lcecSlaveTypeEL1859,
-  lcecSlaveTypeEL3102,
-  lcecSlaveTypeEL3112,
-  lcecSlaveTypeEL3122,
-  lcecSlaveTypeEL3142,
-  lcecSlaveTypeEL3152,
-  lcecSlaveTypeEL3162,
-  lcecSlaveTypeEL3164,
-  lcecSlaveTypeEL3202,
-  lcecSlaveTypeEL3255,
-  lcecSlaveTypeEL3403,
-  lcecSlaveTypeEL4001,
-  lcecSlaveTypeEL4011,
-  lcecSlaveTypeEL4021,
-  lcecSlaveTypeEL4031,
-  lcecSlaveTypeEL4002,
-  lcecSlaveTypeEL4012,
-  lcecSlaveTypeEL4022,
-  lcecSlaveTypeEL4032,
-  lcecSlaveTypeEL4008,
-  lcecSlaveTypeEL4018,
-  lcecSlaveTypeEL4028,
-  lcecSlaveTypeEL4038,
-  lcecSlaveTypeEL4102,
-  lcecSlaveTypeEL4112,
-  lcecSlaveTypeEL4122,
-  lcecSlaveTypeEL4132,
-  lcecSlaveTypeEL4104,
-  lcecSlaveTypeEL4134,
-  lcecSlaveTypeEL5101,
-  lcecSlaveTypeEL5151,
-  lcecSlaveTypeEL5152,
-  lcecSlaveTypeEL2521,
-  lcecSlaveTypeEL7031,
-  lcecSlaveTypeEL7041,
-  lcecSlaveTypeEL7041_0052,
-  lcecSlaveTypeEL7041_1000,
-  lcecSlaveTypeEP7041,
-  lcecSlaveTypeEL7201_9014,
-  lcecSlaveTypeEL7211,
-  lcecSlaveTypeEL7221,
-  lcecSlaveTypeEL7342,
-  lcecSlaveTypeEL7411,
-  lcecSlaveTypeEL9505,
-  lcecSlaveTypeEL9576,
-  lcecSlaveTypeEL9508,
-  lcecSlaveTypeEL9510,
-  lcecSlaveTypeEL9512,
-  lcecSlaveTypeEL9515,
-  lcecSlaveTypeEL6900,
-  lcecSlaveTypeEL1918_LOGIC,
-  lcecSlaveTypeEL1904,
-  lcecSlaveTypeEL2904,
-  lcecSlaveTypeEM3701,
-  lcecSlaveTypeEM3702,
-  lcecSlaveTypeEM3712,
-  lcecSlaveTypeAX5805,
-  lcecSlaveTypeEM7004,
-  lcecSlaveTypeStMDS5k,
-  lcecSlaveTypeDeASDA,
-  lcecSlaveTypeDeMS300,
-  lcecSlaveTypeOmrG5_KNA5L,
-  lcecSlaveTypeOmrG5_KN01L,
-  lcecSlaveTypeOmrG5_KN02L,
-  lcecSlaveTypeOmrG5_KN04L,
-  lcecSlaveTypeOmrG5_KN01H,
-  lcecSlaveTypeOmrG5_KN02H,
-  lcecSlaveTypeOmrG5_KN04H,
-  lcecSlaveTypeOmrG5_KN08H,
-  lcecSlaveTypeOmrG5_KN10H,
-  lcecSlaveTypeOmrG5_KN15H,
-  lcecSlaveTypeOmrG5_KN20H,
-  lcecSlaveTypeOmrG5_KN30H,
-  lcecSlaveTypeOmrG5_KN50H,
-  lcecSlaveTypeOmrG5_KN75H,
-  lcecSlaveTypeOmrG5_KN150H,
-  lcecSlaveTypeOmrG5_KN06F,
-  lcecSlaveTypeOmrG5_KN10F,
-  lcecSlaveTypeOmrG5_KN15F,
-  lcecSlaveTypeOmrG5_KN20F,
-  lcecSlaveTypeOmrG5_KN30F,
-  lcecSlaveTypeOmrG5_KN50F,
-  lcecSlaveTypeOmrG5_KN75F,
-  lcecSlaveTypeOmrG5_KN150F,
-  lcecSlaveTypePh3LM2RM
-} LCEC_SLAVE_TYPE_T;
 
 typedef struct {
   uint32_t magic;
@@ -222,13 +73,14 @@ typedef struct {
   int index;
   uint32_t appTimePeriod;
   int refClockSyncCycles;
+  int syncToRefClock;
   char name[LCEC_CONF_STR_MAXLEN];
 } LCEC_CONF_MASTER_T;
 
 typedef struct {
   LCEC_CONF_TYPE_T confType;
   int index;
-  LCEC_SLAVE_TYPE_T type;
+  char type_name[LCEC_CONF_STR_MAXLEN];
   uint32_t vid;
   uint32_t pid;
   int configPdos;
@@ -325,6 +177,7 @@ typedef union {
 typedef struct {
   LCEC_CONF_TYPE_T confType;
   int id;
+  char name[LCEC_CONF_STR_MAXLEN];
   LCEC_CONF_MODPARAM_VAL_T value;
 } LCEC_CONF_MODPARAM_T;
 

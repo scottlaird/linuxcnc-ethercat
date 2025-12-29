@@ -16,6 +16,8 @@
 //    Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
 //
 
+/// @file
+
 #ifndef _LCEC_RTAPI_H_
 #define _LCEC_RTAPI_H_
 
@@ -28,16 +30,15 @@
 #endif
 
 #ifdef __KERNEL__
-  #include "lcec_rtapi_kmod.h"
+#include "lcec_rtapi_kmod.h"
 #else
-  #include "lcec_rtapi_user.h"
+#include "lcec_rtapi_user.h"
 #endif
 
 #if defined RTAPI_SERIAL && RTAPI_SERIAL >= 2
- #define lcec_rtapi_shmem_getptr(id, ptr) rtapi_shmem_getptr(id, ptr, NULL)
+#define lcec_rtapi_shmem_getptr(id, ptr) rtapi_shmem_getptr(id, ptr, NULL)
 #else
- #define lcec_rtapi_shmem_getptr(id, ptr) rtapi_shmem_getptr(id, ptr)
+#define lcec_rtapi_shmem_getptr(id, ptr) rtapi_shmem_getptr(id, ptr)
 #endif
 
 #endif
-

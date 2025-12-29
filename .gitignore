@@ -9,13 +9,25 @@
 **.sym
 **.ver
 **.tmp
+**.a
+
+# Dependency files
+**.d
+**.d.*
 
 # generic files
 **/.tmp_versions/
 **/modules.order
 config.mk
 src/lcec_conf
+src/lcec_devices
+src/lcec_configgen
 src/Module.symvers
+src/configgen/devicelist
+src/configgen/lcec_configgen
+
+# Test files
+src/tests/*.bin
 
 # debian pkgbuild files
 debian/.debhelper/
@@ -24,3 +36,16 @@ debian/*.log
 debian/*.substvars
 debian/linuxcnc-ethercat/
 
+# Binaries
+scripts/devicetable/devicetable
+scripts/devicelist/devicelist
+scripts/deviceequivs/deviceequivs
+scripts/zips
+
+# Generated documentation
+documentation/doxygen
+
+# emacs tmp files
+\#*\#
+.\#*
+*~

@@ -16,16 +16,18 @@
 //  Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
 //
 
-#include <stdio.h>
-#include <unistd.h>
-#include <string.h>
+/// @file
+
 #include <ctype.h>
 #include <expat.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
 
 #include "lcec_conf.h"
 #include "lcec_conf_priv.h"
 
-char *modname = "lcec_conf";
+const char *modname = "lcec_conf";
 
 static void xml_start_handler(void *data, const char *el, const char **attr);
 static void xml_end_handler(void *data, const char *el);
@@ -37,16 +39,15 @@ void initOutputBuffer(LCEC_CONF_OUTBUF_T *buf) {
 }
 
 void *addOutputBuffer(LCEC_CONF_OUTBUF_T *buf, size_t len) {
-
-  void *p = calloc(1, sizeof(LCEC_CONF_OUTBUF_ITEM_T) + len);
+  LCEC_CONF_OUTBUF_T *p = (LCEC_CONF_OUTBUF_T *)calloc(1, sizeof(LCEC_CONF_OUTBUF_ITEM_T) + len);
   if (p == NULL) {
     fprintf(stderr, "%s: ERROR: Couldn't allocate memory for config token\n", modname);
     return NULL;
   }
 
   // setup header
-  LCEC_CONF_OUTBUF_ITEM_T *header = p;
-  p += sizeof(LCEC_CONF_OUTBUF_ITEM_T);
+  LCEC_CONF_OUTBUF_ITEM_T *header = (LCEC_CONF_OUTBUF_ITEM_T *)p;
+  p = (LCEC_CONF_OUTBUF_T *)((char *)p + sizeof(LCEC_CONF_OUTBUF_ITEM_T));
   header->len = len;
   buf->len += len;
 
@@ -62,11 +63,11 @@ void *addOutputBuffer(LCEC_CONF_OUTBUF_T *buf, size_t len) {
   return p;
 }
 
-void copyFreeOutputBuffer(LCEC_CONF_OUTBUF_T *buf, void *dest) {
-  void *p;
+void copyFreeOutputBuffer(LCEC_CONF_OUTBUF_T *buf, char *dest) {
+  char *p;
 
   while (buf->head != NULL) {
-    p = buf->head;
+    p = (char *)buf->head;
     if (dest != NULL) {
       memcpy(dest, p + sizeof(LCEC_CONF_OUTBUF_ITEM_T), buf->head->len);
       dest += buf->head->len;
@@ -95,7 +96,7 @@ int initXmlInst(LCEC_CONF_XML_INST_T *inst, const LCEC_CONF_XML_HANLDER_T *state
 }
 
 static void xml_start_handler(void *data, const char *el, const char **attr) {
-  LCEC_CONF_XML_INST_T *inst = (LCEC_CONF_XML_INST_T *) data;
+  LCEC_CONF_XML_INST_T *inst = (LCEC_CONF_XML_INST_T *)data;
   const LCEC_CONF_XML_HANLDER_T *state;
 
   for (state = inst->states; state->el != NULL; state++) {
@@ -105,7 +106,7 @@ static void xml_start_handler(void *data, const char *el, const char **attr) {
       }
       inst->state = state->state_to;
       return;
-    } 
+    }
   }
 
   fprintf(stderr, "%s: ERROR: unexpected node %s found\n", modname, el);
@@ -113,7 +114,7 @@ static void xml_start_handler(void *data, const char *el, const char **attr) {
 }
 
 static void xml_end_handler(void *data, const char *el) {
-  LCEC_CONF_XML_INST_T *inst = (LCEC_CONF_XML_INST_T *) data;
+  LCEC_CONF_XML_INST_T *inst = (LCEC_CONF_XML_INST_T *)data;
   const LCEC_CONF_XML_HANLDER_T *state;
 
   for (state = inst->states; state->el != NULL; state++) {
@@ -123,7 +124,7 @@ static void xml_end_handler(void *data, const char *el) {
       }
       inst->state = state->state_from;
       return;
-    } 
+    }
   }
 
   fprintf(stderr, "%s: ERROR: unexpected close tag %s found\n", modname, el);
@@ -139,7 +140,7 @@ int parseHex(const char *s, int slen, uint8_t *buf) {
   for (len = 0, nib = 0, tmp = 0; (slen == -1 || slen > 0) && (c = *s) != 0; s++) {
     // update remaining length
     if (slen > 0) {
-      slen --;
+      slen--;
     }
 
     // skip blanks if no current nibble
@@ -178,4 +179,3 @@ int parseHex(const char *s, int slen, uint8_t *buf) {
 
   return len;
 }
-

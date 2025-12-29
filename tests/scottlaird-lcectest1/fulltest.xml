@@ -1,0 +1,96 @@
+<masters>
+  <master idx="0" appTimePeriod="1000000" refClockSyncCycles="1000">
+    <slave idx="0" type="EK1100" name="D0"/>
+    <slave idx="1" type="EL1018" name="D1"/>
+
+    <!-- Test an EL1018 using type="generic".  This isn't quite the
+         same as normal, because the el1xxx driver also add negated
+         pins (din-1-not, etc).
+
+         was: <slave idx="2" type="EL1018" name="D2"/> -->
+    <slave idx="2" type="generic" vid="00000002" pid="03fa3052" name="D2" configPdos="true">
+      <syncManager idx="0" dir="in">
+	<pdo idx="1a00">
+	  <pdoEntry idx="6000" subIdx="01" bitLen="1" halPin="din-0" halType="bit"/>
+	</pdo>
+	<pdo idx="1a01">
+	  <pdoEntry idx="6010" subIdx="01" bitLen="1" halPin="din-1" halType="bit"/>
+	</pdo>
+	<pdo idx="1a02">
+	  <pdoEntry idx="6020" subIdx="01" bitLen="1" halPin="din-2" halType="bit"/>
+	</pdo>
+	<pdo idx="1a03">
+	  <pdoEntry idx="6030" subIdx="01" bitLen="1" halPin="din-3" halType="bit"/>
+	</pdo>
+	<pdo idx="1a04">
+	  <pdoEntry idx="6040" subIdx="01" bitLen="1" halPin="din-4" halType="bit"/>
+	</pdo>
+	<pdo idx="1a05">
+	  <pdoEntry idx="6050" subIdx="01" bitLen="1" halPin="din-5" halType="bit"/>
+	</pdo>
+	<pdo idx="1a06">
+	  <pdoEntry idx="6060" subIdx="01" bitLen="1" halPin="din-6" halType="bit"/>
+	</pdo>
+	<pdo idx="1a07">
+	  <pdoEntry idx="6070" subIdx="01" bitLen="1" halPin="din-7" halType="bit"/>
+	</pdo>
+      </syncManager>
+    </slave>
+    <slave idx="3" type="EL2008" name="D3"/>
+    
+    <!-- <slave idx="4" type="EL2008" name="D4"/> -->
+    <slave idx="4" type="generic" vid="00000002" pid="07d83052" name="D4" configPdos="true">
+      <syncManager idx="0" dir="out">
+	<pdo idx="1600">
+	  <pdoEntry idx="7000" subIdx="01" bitLen="1" halPin="dout-0" halType="bit"/>
+	</pdo>
+	<pdo idx="1601">
+	  <pdoEntry idx="7010" subIdx="01" bitLen="1" halPin="dout-1" halType="bit"/>
+	</pdo>
+	<pdo idx="1602">
+	  <pdoEntry idx="7020" subIdx="01" bitLen="1" halPin="dout-2" halType="bit"/>
+	</pdo>
+	<pdo idx="1603">
+	  <pdoEntry idx="7030" subIdx="01" bitLen="1" halPin="dout-3" halType="bit"/>
+	</pdo>
+	<pdo idx="1604">
+	  <pdoEntry idx="7040" subIdx="01" bitLen="1" halPin="dout-4" halType="bit"/>
+	</pdo>
+	<pdo idx="1605">
+	  <pdoEntry idx="7050" subIdx="01" bitLen="1" halPin="dout-5" halType="bit"/>
+	</pdo>
+	<pdo idx="1606">
+	  <pdoEntry idx="7060" subIdx="01" bitLen="1" halPin="dout-6" halType="bit"/>
+	</pdo>
+	<pdo idx="1607">
+	  <pdoEntry idx="7070" subIdx="01" bitLen="1" halPin="dout-7" halType="bit"/>
+	</pdo>
+      </syncManager>
+    </slave>
+
+    <slave idx="5" type="EL2084" name="D5"/>
+    <slave idx="6" type="EL2022" name="D6"/>
+    <slave idx="7" type="EL2022" name="D7"/>
+    <slave idx="8" type="EL2034" name="D8"/>
+    <slave idx="9" type="EL2798" name="D9"/>
+    <slave idx="10" type="EL3068" name="D10"/>
+    <slave idx="12" type="EL4004" name="D12"/>
+    <slave idx="14" type="EL3403" name="D15"/>
+    <slave idx="15" type="EL3204" name="D16">
+      <modParam name="ch0Sensor" value="Pt100"/>
+      <modParam name="ch0Resolution" value="High"/>
+      <modParam name="ch0Wires" value="2"/>
+      <modParam name="ch1Sensor" value="Ohm/16"/>
+      <modParam name="ch2Sensor" value="Pt1000"/>
+      <modParam name="ch3Sensor" value="Ohm/64"/>
+    </slave>
+    <slave idx="16" type="EL9410" name="D17"/> 
+   <!-- <slave idx="17" type="EL1859" name="D18"/> -->
+    <slave idx="18" type="EL4032" name="D19"/>
+    <slave idx="20" type="EK1110" name="D21"/>
+  </master>
+  <master idx="1" appTimePeriod="1000000" refClockSyncCycles="1000">
+    <slave idx="11" type="EP9214" name="D33"/>
+  </master>
+</masters>
+    
